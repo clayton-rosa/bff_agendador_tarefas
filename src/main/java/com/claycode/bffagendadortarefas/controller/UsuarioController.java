@@ -2,12 +2,14 @@ package com.claycode.bffagendadortarefas.controller;
 
 
 import com.claycode.bffagendadortarefas.business.UsuarioService;
-import com.claycode.bffagendadortarefas.business.dtos.EnderecoDTO;
-import com.claycode.bffagendadortarefas.business.dtos.LoginDTO;
-import com.claycode.bffagendadortarefas.business.dtos.TelefoneDTO;
-import com.claycode.bffagendadortarefas.business.dtos.UsuarioDTO;
+import com.claycode.bffagendadortarefas.business.dtos.in.*;
+import com.claycode.bffagendadortarefas.business.dtos.out.EnderecoResponseDTO;
+import com.claycode.bffagendadortarefas.business.dtos.out.TelefoneResponseDTO;
+import com.claycode.bffagendadortarefas.business.dtos.out.UsuarioResponseDTO;
+import com.claycode.bffagendadortarefas.infrastructure.security.SecurityConfig;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -17,6 +19,7 @@ import org.springframework.web.bind.annotation.*;
 @RequiredArgsConstructor
 @RequestMapping("/usuario")
 @Tag(name = "usuário", description = "Cadastro e login de usuário")
+@SecurityRequirement(name = SecurityConfig.SECURITY_SCHEME)
 public class UsuarioController {
 
     private final UsuarioService usuarioService;
@@ -26,7 +29,7 @@ public class UsuarioController {
     @ApiResponse(responseCode = "200", description = "Usuário salvo com sucesso")
     @ApiResponse(responseCode = "409", description = "Usuário já cadastrado")
     @ApiResponse(responseCode = "500", description = "Erro de servidor")
-    public ResponseEntity<UsuarioDTO> salvarUsuario(@RequestBody UsuarioDTO dto) {
+    public ResponseEntity<UsuarioResponseDTO> salvarUsuario(@RequestBody UsuarioRequestDTO dto) {
         return ResponseEntity.ok(usuarioService.salvarUsuario(dto));
     }
 
@@ -35,7 +38,7 @@ public class UsuarioController {
     @ApiResponse(responseCode = "200", description = "Usuário logado com sucesso")
     @ApiResponse(responseCode = "401", description = "Credenciais inválidas")
     @ApiResponse(responseCode = "500", description = "Erro de servidor")
-    public ResponseEntity<String> login(@RequestBody LoginDTO dto) {
+    public ResponseEntity<String> login(@RequestBody LoginRequestDTO dto) {
         return ResponseEntity.ok(usuarioService.login(dto));
     }
 
@@ -45,8 +48,9 @@ public class UsuarioController {
     @ApiResponse(responseCode = "403", description = "Usuário não cadastrado")
     @ApiResponse(responseCode = "500", description = "Erro de servidor")
     @ApiResponse(responseCode = "401", description = "Credenciais inválidas")
-    public ResponseEntity<UsuarioDTO> buscarUsuarioPorEmail(@RequestParam("email") String email,
-                                                            @RequestHeader("Authorization") String token) {
+    public ResponseEntity<UsuarioResponseDTO> buscarUsuarioPorEmail(@RequestParam("email") String email,
+                                                                    @RequestHeader(name = "Authorization",
+                                                                            required = false) String token) {
         return ResponseEntity.ok(usuarioService.buscarUsuarioPorEmail(email, token));
     }
 
@@ -57,7 +61,8 @@ public class UsuarioController {
     @ApiResponse(responseCode = "500", description = "Erro de servidor")
     @ApiResponse(responseCode = "401", description = "Credenciais inválidas")
     public ResponseEntity<Void> deletarUsuarioPorEmail(@PathVariable String email,
-                                                       @RequestHeader("Authorization") String token) {
+                                                       @RequestHeader(name = "Authorization",
+                                                               required = false) String token) {
         usuarioService.deletarUsuarioPorEmail(email, token);
         return ResponseEntity.ok().build();
     }
@@ -68,8 +73,9 @@ public class UsuarioController {
     @ApiResponse(responseCode = "403", description = "Usuário não cadastrado")
     @ApiResponse(responseCode = "500", description = "Erro de servidor")
     @ApiResponse(responseCode = "401", description = "Credenciais inválidas")
-    public ResponseEntity<UsuarioDTO> atualizarDadosUsuario(@RequestBody UsuarioDTO dto,
-                                                            @RequestHeader("Authorization") String token) {
+    public ResponseEntity<UsuarioResponseDTO> atualizarDadosUsuario(@RequestBody UsuarioAtualizaRequestDTO dto,
+                                                                    @RequestHeader(name = "Authorization",
+                                                                            required = false) String token) {
         return ResponseEntity.ok(usuarioService.atualizarDadosUsuario(dto, token));
     }
 
@@ -79,9 +85,10 @@ public class UsuarioController {
     @ApiResponse(responseCode = "403", description = "Usuário não encontrado")
     @ApiResponse(responseCode = "500", description = "Erro de servidor")
     @ApiResponse(responseCode = "401", description = "Credenciais inválidas")
-    public ResponseEntity<EnderecoDTO> atualizarDadosEndereco(@RequestBody EnderecoDTO dto,
-                                                              @RequestParam("id") Long id,
-                                                              @RequestHeader("Authorization") String token) {
+    public ResponseEntity<EnderecoResponseDTO> atualizarDadosEndereco(@RequestBody EnderecoRequestDTO dto,
+                                                                      @RequestParam("id") Long id,
+                                                                      @RequestHeader(name = "Authorization",
+                                                                              required = false) String token) {
         return ResponseEntity.ok(usuarioService.atualizarDadosEndereco(dto, id, token));
     }
 
@@ -91,9 +98,10 @@ public class UsuarioController {
     @ApiResponse(responseCode = "403", description = "Usuário não encontrado")
     @ApiResponse(responseCode = "500", description = "Erro de servidor")
     @ApiResponse(responseCode = "401", description = "Credenciais inválidas")
-    public ResponseEntity<TelefoneDTO> atualizarDadosTelefone(@RequestBody TelefoneDTO dto,
-                                                              @RequestParam("id") Long id,
-                                                              @RequestHeader("Authorization") String token) {
+    public ResponseEntity<TelefoneResponseDTO> atualizarDadosTelefone(@RequestBody TelefoneRequestDTO dto,
+                                                                      @RequestParam("id") Long id,
+                                                                      @RequestHeader(name = "Authorization",
+                                                                              required = false) String token) {
         return ResponseEntity.ok(usuarioService.atualizarDadosTelefone(dto, id, token));
     }
 
@@ -103,8 +111,9 @@ public class UsuarioController {
     @ApiResponse(responseCode = "403", description = "Usuário não encontrado")
     @ApiResponse(responseCode = "500", description = "Erro de servidor")
     @ApiResponse(responseCode = "401", description = "Credenciais inválidas")
-    public ResponseEntity<EnderecoDTO> salvarEndereco(@RequestBody EnderecoDTO dto,
-                                                      @RequestHeader("Authorization") String token) {
+    public ResponseEntity<EnderecoResponseDTO> salvarEndereco(@RequestBody EnderecoRequestDTO dto,
+                                                              @RequestHeader(name = "Authorization",
+                                                                      required = false) String token) {
         return ResponseEntity.ok(usuarioService.salvarEndereco(dto, token));
     }
 
@@ -114,8 +123,9 @@ public class UsuarioController {
     @ApiResponse(responseCode = "403", description = "Usuário não encontrado")
     @ApiResponse(responseCode = "500", description = "Erro de servidor")
     @ApiResponse(responseCode = "401", description = "Credenciais inválidas")
-    public ResponseEntity<TelefoneDTO> salvarTelefone(@RequestBody TelefoneDTO dto,
-                                                      @RequestHeader("Authorization") String token) {
+    public ResponseEntity<TelefoneResponseDTO> salvarTelefone(@RequestBody TelefoneRequestDTO dto,
+                                                              @RequestHeader(name = "Authorization",
+                                                                      required = false) String token) {
         return ResponseEntity.ok(usuarioService.salvarTelefone(dto, token));
     }
 }

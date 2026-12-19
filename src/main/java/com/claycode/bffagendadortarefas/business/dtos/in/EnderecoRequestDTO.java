@@ -1,4 +1,4 @@
-package com.claycode.bffagendadortarefas.business.dtos;
+package com.claycode.bffagendadortarefas.business.dtos.in;
 
 import lombok.*;
 
@@ -7,9 +7,8 @@ import lombok.*;
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
-public class EnderecoDTO {
+public class EnderecoRequestDTO {
 
-    private Long id;
     private String rua;
     private Long numero;
     private String complemento;

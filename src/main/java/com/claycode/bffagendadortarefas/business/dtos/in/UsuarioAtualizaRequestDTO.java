@@ -1,4 +1,4 @@
-package com.claycode.bffagendadortarefas.business.dtos;
+package com.claycode.bffagendadortarefas.business.dtos.in;
 
 import lombok.*;
 
@@ -9,11 +9,9 @@ import java.util.List;
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
-public class UsuarioDTO {
+public class UsuarioAtualizaRequestDTO {
 
     private String nome;
     private String email;
     private String senha;
-    private List<EnderecoDTO> enderecos;
-    private List<TelefoneDTO> telefones;
 }

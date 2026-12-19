@@ -1,4 +1,4 @@
-package com.claycode.bffagendadortarefas.business.dtos;
+package com.claycode.bffagendadortarefas.business.dtos.in;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -9,7 +9,7 @@ import lombok.Setter;
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
-public class LoginDTO {
+public class LoginRequestDTO {
 
     private String email;
     private String senha;

@@ -1,10 +1,10 @@
 package com.claycode.bffagendadortarefas.business;
 
 
-import com.claycode.bffagendadortarefas.business.dtos.EnderecoDTO;
-import com.claycode.bffagendadortarefas.business.dtos.LoginDTO;
-import com.claycode.bffagendadortarefas.business.dtos.TelefoneDTO;
-import com.claycode.bffagendadortarefas.business.dtos.UsuarioDTO;
+import com.claycode.bffagendadortarefas.business.dtos.in.*;
+import com.claycode.bffagendadortarefas.business.dtos.out.EnderecoResponseDTO;
+import com.claycode.bffagendadortarefas.business.dtos.out.TelefoneResponseDTO;
+import com.claycode.bffagendadortarefas.business.dtos.out.UsuarioResponseDTO;
 import com.claycode.bffagendadortarefas.infrastructure.client.UsuarioClient;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -15,15 +15,15 @@ public class UsuarioService {
 
     private final UsuarioClient usuarioClient;
 
-    public UsuarioDTO salvarUsuario(UsuarioDTO dto) {
+    public UsuarioResponseDTO salvarUsuario(UsuarioRequestDTO dto) {
         return usuarioClient.salvarUsuario(dto);
     }
 
-    public String login(LoginDTO dto) {
+    public String login(LoginRequestDTO dto) {
         return usuarioClient.login(dto);
     }
 
-    public UsuarioDTO buscarUsuarioPorEmail(String email, String token) {
+    public UsuarioResponseDTO buscarUsuarioPorEmail(String email, String token) {
         return usuarioClient.buscarUsuarioPorEmail(email, token);
     }
 
@@ -31,23 +31,23 @@ public class UsuarioService {
         usuarioClient.deletarUsuarioPorEmail(email, token);
     }
 
-    public UsuarioDTO atualizarDadosUsuario(UsuarioDTO dto, String token) {
+    public UsuarioResponseDTO atualizarDadosUsuario(UsuarioAtualizaRequestDTO dto, String token) {
         return usuarioClient.atualizarDadosUsuario(dto, token);
     }
 
-    public EnderecoDTO atualizarDadosEndereco(EnderecoDTO dto, Long id, String token) {
+    public EnderecoResponseDTO atualizarDadosEndereco(EnderecoRequestDTO dto, Long id, String token) {
         return usuarioClient.atualizarDadosEndereco(dto, id, token);
     }
 
-    public TelefoneDTO atualizarDadosTelefone(TelefoneDTO dto, Long id, String token) {
+    public TelefoneResponseDTO atualizarDadosTelefone(TelefoneRequestDTO dto, Long id, String token) {
         return usuarioClient.atualizarDadosTelefone(dto, id, token);
     }
 
-    public EnderecoDTO salvarEndereco(EnderecoDTO dto, String token) {
+    public EnderecoResponseDTO salvarEndereco(EnderecoRequestDTO dto, String token) {
         return usuarioClient.salvarEndereco(dto, token);
     }
 
-    public TelefoneDTO salvarTelefone(TelefoneDTO dto, String token) {
+    public TelefoneResponseDTO salvarTelefone(TelefoneRequestDTO dto, String token) {
         return usuarioClient.salvarTelefone(dto, token);
     }
 }
