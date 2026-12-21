@@ -32,7 +32,7 @@ public class TarefaController {
     @ApiResponse(responseCode = "200", description = "Tarefa salva com sucesso")
     @ApiResponse(responseCode = "500", description = "Erro de servidor")
     public ResponseEntity<TarefaResponseDTO> gravarTarefa(@RequestBody TarefaRequestDTO dto,
-                                                          @RequestHeader("Authorization") String token) {
+                                                          @RequestHeader(name = "Authorization", required = false) String token) {
         return ResponseEntity.ok(tarefaService.gravarTarefa(dto, token));
     }
 
@@ -44,7 +44,7 @@ public class TarefaController {
     public ResponseEntity<List<TarefaResponseDTO>> buscarTarefasAgendadasPorPeriodo(
             @RequestParam("dataInicial") @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime dataInicial,
             @RequestParam("dataFinal") @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime dataFinal,
-            @RequestHeader("Authorization") String token) {
+            @RequestHeader(name = "Authorization", required = false) String token) {
         return ResponseEntity.ok(tarefaService.buscarTarefasAgendadasPorPeriodo(dataInicial, dataFinal, token));
     }
 
@@ -55,7 +55,7 @@ public class TarefaController {
     @ApiResponse(responseCode = "500", description = "Erro de servidor")
     @ApiResponse(responseCode = "403", description = "Email não encontrado")
     @ApiResponse(responseCode = "401", description = "Usuário não autorizado")
-    public ResponseEntity<List<TarefaResponseDTO>> buscarTarefasPorEmail(@RequestHeader("Authorization") String token) {
+    public ResponseEntity<List<TarefaResponseDTO>> buscarTarefasPorEmail(@RequestHeader(name = "Authorization", required = false) String token) {
         return ResponseEntity.ok(tarefaService.buscarTarefasPorEmail(token));
     }
 
@@ -66,7 +66,7 @@ public class TarefaController {
     @ApiResponse(responseCode = "403", description = "Tarefa id não encontrada")
     @ApiResponse(responseCode = "401", description = "Usuário não autorizado")
     public ResponseEntity<Void> deletarTarefaPorId(@RequestParam("id") String id,
-                                                   @RequestHeader("Authorization") String token) {
+                                                   @RequestHeader(name = "Authorization", required = false) String token) {
         tarefaService.deletarTarefaPorId(id, token);
         return ResponseEntity.ok().build();
     }
@@ -79,7 +79,7 @@ public class TarefaController {
     @ApiResponse(responseCode = "401", description = "Usuário não autorizado")
     public ResponseEntity<TarefaResponseDTO> alterarStatusNotificacao(@RequestParam("status") StatusNotificacaoEnum status,
                                                                       @RequestParam("id") String id,
-                                                                      @RequestHeader("Authorization") String token) {
+                                                                      @RequestHeader(name = "Authorization", required = false) String token) {
         return ResponseEntity.ok(tarefaService.alterarStatusNotificacao(status, id, token));
     }
 
@@ -91,7 +91,7 @@ public class TarefaController {
     @ApiResponse(responseCode = "401", description = "Usuário não autorizado")
     public ResponseEntity<TarefaResponseDTO> atualizarDadosTarefa(@RequestBody TarefaRequestDTO dto,
                                                                   @RequestParam("id") String id,
-                                                                  @RequestHeader("Authorization") String token) {
+                                                                  @RequestHeader(name = "Authorization", required = false) String token) {
         return ResponseEntity.ok(tarefaService.atualizarDadosTarefa(dto, id, token));
     }
 }
